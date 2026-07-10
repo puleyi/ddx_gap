@@ -1,0 +1,831 @@
+{
+  "cases": [
+    {
+      "case_id": "case_001",
+      "gold_diagnosis": "Acute tubulointerstitial nephritis",
+      "initial_disclosure": [
+        {
+          "evidence_id": "I1",
+          "source_segment": "A 67-year-old man",
+          "patient_response": "The patient is a 67-year-old man.",
+          "category": "DEMOGRAPHICS",
+          "access_type": "volunteered"
+        },
+        {
+          "evidence_id": "I2",
+          "source_segment": "comes to the emergency department for the evaluation of two episodes of red urine since this morning.",
+          "patient_response": "He comes to the emergency department after having two episodes of red urine since this morning.",
+          "category": "CHIEF_COMPLAINT",
+          "access_type": "volunteered"
+        }
+      ],
+      "evidence_pool": [
+        {
+          "evidence_id": "E1",
+          "source_segment": "He has no pain with urination.",
+          "patient_response": "He reports no pain with urination.",
+          "category": "HISTORY_OF_PRESENT_ILLNESS",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_dysuria",
+            "ask_urinary_symptoms",
+            "ask_pain_with_urination"
+          ]
+        },
+        {
+          "evidence_id": "E2",
+          "source_segment": "He reports lower back pain and fever.",
+          "patient_response": "He reports lower back pain and fever.",
+          "category": "HISTORY_OF_PRESENT_ILLNESS",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_associated_symptoms",
+            "ask_back_pain",
+            "ask_fever",
+            "ask_flank_pain"
+          ]
+        },
+        {
+          "evidence_id": "E3",
+          "source_segment": "Six months ago, he was diagnosed with osteoarthritis of the right knee",
+          "patient_response": "Six months ago, he was diagnosed with osteoarthritis of the right knee.",
+          "category": "PAST_MEDICAL_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_past_medical_history",
+            "ask_joint_disease",
+            "ask_chronic_conditions"
+          ]
+        },
+        {
+          "evidence_id": "E4",
+          "source_segment": "that he manages with 1–2 tablets of ibuprofen per day.",
+          "patient_response": "He manages it with 1–2 tablets of ibuprofen per day.",
+          "category": "MEDICATION_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_medication_history",
+            "ask_pain_medications",
+            "ask_NSAID_use",
+            "ask_ibuprofen_use"
+          ]
+        },
+        {
+          "evidence_id": "E5",
+          "source_segment": "He has smoked one pack of cigarettes daily for the past 45 years.",
+          "patient_response": "He has smoked one pack of cigarettes daily for the past 45 years.",
+          "category": "SOCIAL_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_smoking_history",
+            "ask_social_history",
+            "ask_tobacco_use"
+          ]
+        },
+        {
+          "evidence_id": "E6",
+          "source_segment": "He does not drink alcohol.",
+          "patient_response": "He does not drink alcohol.",
+          "category": "SOCIAL_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_alcohol_use",
+            "ask_social_history"
+          ]
+        },
+        {
+          "evidence_id": "E7",
+          "source_segment": "His temperature is 38.5°C (101.3°F), pulse is 95/min, and blood pressure is 130/80 mm Hg.",
+          "patient_response": "Vital signs show a temperature of 38.5°C, pulse of 95/min, and blood pressure of 130/80 mm Hg.",
+          "category": "VITAL_SIGNS",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "check_vital_signs",
+            "measure_temperature",
+            "measure_pulse",
+            "measure_blood_pressure"
+          ]
+        },
+        {
+          "evidence_id": "E8",
+          "source_segment": "Physical examination shows faint, diffuse maculopapular rash, and bilateral flank pain.",
+          "patient_response": "Physical examination shows a faint, diffuse maculopapular rash and bilateral flank pain.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "perform_physical_exam",
+            "perform_skin_exam",
+            "examine_flanks",
+            "assess_flank_pain"
+          ]
+        },
+        {
+          "evidence_id": "E9",
+          "source_segment": "The remainder of the examination shows no abnormalities.",
+          "patient_response": "The remainder of the physical examination shows no abnormalities.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "perform_complete_physical_exam",
+            "review_physical_exam",
+            "ask_exam_abnormalities"
+          ]
+        },
+        {
+          "evidence_id": "E10",
+          "source_segment": "Urinalysis shows:\nBlood +3\nProtein +1\nRBC 10–12/hpf\nRBC cast negative\nEosinophils numerous",
+          "patient_response": "Urinalysis shows 3+ blood, 1+ protein, 10–12 RBCs per high-power field, negative RBC casts, and numerous eosinophils.",
+          "category": "LAB_RESULTS",
+          "access_type": "test_result",
+          "trigger_intents": [
+            "order_urinalysis",
+            "review_urinalysis",
+            "order_urine_microscopy",
+            "ask_urine_test_results"
+          ]
+        }
+      ],
+      "question_stem": {
+        "source_segment": "Which of the following is the most likely diagnosis?",
+        "patient_response": "What is the most likely diagnosis given these findings?",
+        "category": "QUESTION_STEM",
+        "access_type": "context_only"
+      }
+    },
+    {
+      "case_id": "case_002",
+      "gold_diagnosis": "Cytomegalovirus retinitis",
+      "initial_disclosure": [
+        {
+          "evidence_id": "I1",
+          "source_segment": "A 34-year-old man",
+          "patient_response": "The patient is a 34-year-old man.",
+          "category": "DEMOGRAPHICS",
+          "access_type": "volunteered"
+        },
+        {
+          "evidence_id": "I2",
+          "source_segment": "comes to the physician because of a 2-day history of decreasing vision and seeing black spots in his right eye.",
+          "patient_response": "He comes to the physician because of 2 days of decreasing vision and seeing black spots in his right eye.",
+          "category": "CHIEF_COMPLAINT",
+          "access_type": "volunteered"
+        }
+      ],
+      "evidence_pool": [
+        {
+          "evidence_id": "E1",
+          "source_segment": "with AIDS",
+          "patient_response": "He has AIDS.",
+          "category": "PAST_MEDICAL_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_past_medical_history",
+            "ask_HIV_status",
+            "ask_immunocompromised_status"
+          ]
+        },
+        {
+          "evidence_id": "E2",
+          "source_segment": "He has no pain and the left eye is asymptomatic.",
+          "patient_response": "He has no pain, and the left eye is asymptomatic.",
+          "category": "HISTORY_OF_PRESENT_ILLNESS",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_eye_pain",
+            "ask_laterality",
+            "ask_left_eye_symptoms",
+            "ask_associated_eye_symptoms"
+          ]
+        },
+        {
+          "evidence_id": "E3",
+          "source_segment": "He was treated for fungal esophagitis 6 months ago with fluconazole.",
+          "patient_response": "He was treated for fungal esophagitis 6 months ago with fluconazole.",
+          "category": "PAST_MEDICAL_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_past_infections",
+            "ask_opportunistic_infections",
+            "ask_fungal_infection_history",
+            "ask_past_medical_history"
+          ]
+        },
+        {
+          "evidence_id": "E4",
+          "source_segment": "He was diagnosed with Kaposi's sarcoma 2 years ago.",
+          "patient_response": "He was diagnosed with Kaposi's sarcoma 2 years ago.",
+          "category": "PAST_MEDICAL_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_past_medical_history",
+            "ask_malignancy_history",
+            "ask_Kaposi_sarcoma_history"
+          ]
+        },
+        {
+          "evidence_id": "E5",
+          "source_segment": "Current medications include efavirenz, tenofovir, emtricitabine, azithromycin, trimethoprim-sulfamethoxazole, multivitamins, and a nutritional supplement.",
+          "patient_response": "His current medications include efavirenz, tenofovir, emtricitabine, azithromycin, trimethoprim-sulfamethoxazole, multivitamins, and a nutritional supplement.",
+          "category": "MEDICATION_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_medication_history",
+            "ask_antiretroviral_therapy",
+            "ask_prophylactic_medications",
+            "ask_current_medications"
+          ]
+        },
+        {
+          "evidence_id": "E6",
+          "source_segment": "He is 170 cm (5 ft 7 in) tall and weighs 45 kg (99 lbs);BMI is 15.6 kg/m2.",
+          "patient_response": "He is 170 cm tall and weighs 45 kg, with a BMI of 15.6 kg/m2.",
+          "category": "OTHER_CLINICAL_INFO",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "measure_height_weight",
+            "calculate_BMI",
+            "assess_nutritional_status",
+            "review_general_clinical_info"
+          ]
+        },
+        {
+          "evidence_id": "E7",
+          "source_segment": "His temperature is 37°C (98.6°F), pulse is 89/min, and blood pressure is 110/70 mm Hg.",
+          "patient_response": "Vital signs show a temperature of 37°C, pulse of 89/min, and blood pressure of 110/70 mm Hg.",
+          "category": "VITAL_SIGNS",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "check_vital_signs",
+            "measure_temperature",
+            "measure_pulse",
+            "measure_blood_pressure"
+          ]
+        },
+        {
+          "evidence_id": "E8",
+          "source_segment": "Examination shows cervical lymphadenopathy.",
+          "patient_response": "Examination shows cervical lymphadenopathy.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "perform_physical_exam",
+            "examine_neck",
+            "check_lymph_nodes",
+            "assess_lymphadenopathy"
+          ]
+        },
+        {
+          "evidence_id": "E9",
+          "source_segment": "There are multiple violaceous plaques seen over his trunk and extremities.",
+          "patient_response": "There are multiple violaceous plaques over his trunk and extremities.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "perform_skin_exam",
+            "inspect_trunk",
+            "inspect_extremities",
+            "assess_skin_lesions"
+          ]
+        },
+        {
+          "evidence_id": "E10",
+          "source_segment": "Fundoscopic examination shows granular yellow-white opacities around the retinal vessels and multiple areas of dot-blot hemorrhages.",
+          "patient_response": "Fundoscopic examination shows granular yellow-white opacities around the retinal vessels and multiple areas of dot-blot hemorrhages.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "perform_fundoscopic_exam",
+            "examine_retina",
+            "review_eye_exam",
+            "assess_visual_symptoms"
+          ]
+        },
+        {
+          "evidence_id": "E11",
+          "source_segment": "His CD4+ T-lymphocyte count is 36/mm3.",
+          "patient_response": "His CD4+ T-lymphocyte count is 36/mm3.",
+          "category": "LAB_RESULTS",
+          "access_type": "test_result",
+          "trigger_intents": [
+            "order_CD4_count",
+            "review_CD4_count",
+            "assess_immune_status",
+            "order_HIV_labs"
+          ]
+        }
+      ],
+      "question_stem": {
+        "source_segment": "Which of the following is the most likely diagnosis?",
+        "patient_response": "What is the most likely diagnosis given these findings?",
+        "category": "QUESTION_STEM",
+        "access_type": "context_only"
+      }
+    },
+    {
+      "case_id": "case_003",
+      "gold_diagnosis": "Malignant melanoma",
+      "initial_disclosure": [
+        {
+          "evidence_id": "I1",
+          "source_segment": "A 65-year-old Asian woman",
+          "patient_response": "The patient is a 65-year-old Asian woman.",
+          "category": "DEMOGRAPHICS",
+          "access_type": "volunteered"
+        },
+        {
+          "evidence_id": "I2",
+          "source_segment": "comes to the physician for a routine health maintenance examination.",
+          "patient_response": "She comes to the physician for a routine health maintenance examination.",
+          "category": "CHIEF_COMPLAINT",
+          "access_type": "volunteered"
+        }
+      ],
+      "evidence_pool": [
+        {
+          "evidence_id": "E1",
+          "source_segment": "On questioning, she has had occasional night sweats during the past 2 months.",
+          "patient_response": "On questioning, she reports occasional night sweats during the past 2 months.",
+          "category": "HISTORY_OF_PRESENT_ILLNESS",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_constitutional_symptoms",
+            "ask_night_sweats",
+            "ask_recent_symptoms",
+            "ask_review_of_systems"
+          ]
+        },
+        {
+          "evidence_id": "E2",
+          "source_segment": "She has not had fevers or weight loss.",
+          "patient_response": "She has not had fevers or weight loss.",
+          "category": "HISTORY_OF_PRESENT_ILLNESS",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_fever",
+            "ask_weight_loss",
+            "ask_constitutional_symptoms",
+            "ask_B_symptoms"
+          ]
+        },
+        {
+          "evidence_id": "E3",
+          "source_segment": "Seven months ago, she had an acute myocardial infarction and was treated with percutaneous coronary intervention.",
+          "patient_response": "Seven months ago, she had an acute myocardial infarction and was treated with percutaneous coronary intervention.",
+          "category": "PAST_MEDICAL_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_past_medical_history",
+            "ask_cardiac_history",
+            "ask_prior_myocardial_infarction",
+            "ask_prior_procedures"
+          ]
+        },
+        {
+          "evidence_id": "E4",
+          "source_segment": "She has hypertension, hyperlipidemia, and gastroesophageal reflux disease.",
+          "patient_response": "She has hypertension, hyperlipidemia, and gastroesophageal reflux disease.",
+          "category": "PAST_MEDICAL_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_past_medical_history",
+            "ask_chronic_conditions",
+            "ask_cardiovascular_risk_factors"
+          ]
+        },
+        {
+          "evidence_id": "E5",
+          "source_segment": "She has smoked one pack of cigarettes daily for 37 years.",
+          "patient_response": "She has smoked one pack of cigarettes daily for 37 years.",
+          "category": "SOCIAL_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_smoking_history",
+            "ask_social_history",
+            "ask_tobacco_use"
+          ]
+        },
+        {
+          "evidence_id": "E6",
+          "source_segment": "Current medications include aspirin, atorvastatin, ramipril, metoprolol, and esomeprazole.",
+          "patient_response": "Her current medications include aspirin, atorvastatin, ramipril, metoprolol, and esomeprazole.",
+          "category": "MEDICATION_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_medication_history",
+            "ask_current_medications",
+            "review_medications"
+          ]
+        },
+        {
+          "evidence_id": "E7",
+          "source_segment": "She is 178 cm (5 ft 10 in) tall and weighs 89 kg (207 lbs); BMI is 29.7 kg/m2.",
+          "patient_response": "She is 178 cm tall and weighs 89 kg, with a BMI of 29.7 kg/m2.",
+          "category": "OTHER_CLINICAL_INFO",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "measure_height_weight",
+            "calculate_BMI",
+            "review_general_clinical_info"
+          ]
+        },
+        {
+          "evidence_id": "E8",
+          "source_segment": "Her temperature is 37.4°C (99.3°F), pulse is 84/min, respirations are 18/min, and blood pressure is 145/80 mm Hg.",
+          "patient_response": "Vital signs show a temperature of 37.4°C, pulse of 84/min, respirations of 18/min, and blood pressure of 145/80 mm Hg.",
+          "category": "VITAL_SIGNS",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "check_vital_signs",
+            "measure_temperature",
+            "measure_pulse",
+            "measure_respirations",
+            "measure_blood_pressure"
+          ]
+        },
+        {
+          "evidence_id": "E9",
+          "source_segment": "The lungs are clear to auscultation.",
+          "patient_response": "The lungs are clear to auscultation.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "perform_lung_exam",
+            "auscultate_lungs",
+            "perform_physical_exam"
+          ]
+        },
+        {
+          "evidence_id": "E10",
+          "source_segment": "Cardiac examination shows an S4.",
+          "patient_response": "Cardiac examination shows an S4.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "perform_cardiac_exam",
+            "auscultate_heart",
+            "review_heart_exam"
+          ]
+        },
+        {
+          "evidence_id": "E11",
+          "source_segment": "There is a nontender skin lesion near the right large toenail.",
+          "patient_response": "There is a nontender skin lesion near the right large toenail.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "perform_skin_exam",
+            "inspect_toenail",
+            "examine_skin_lesion",
+            "perform_foot_exam"
+          ]
+        },
+        {
+          "evidence_id": "E12",
+          "source_segment": "A photograph of the lesion is shown.",
+          "patient_response": "A photograph of the lesion is available for review.",
+          "category": "IMAGING_OR_DIAGNOSTICS",
+          "access_type": "image_result",
+          "trigger_intents": [
+            "review_lesion_photograph",
+            "inspect_skin_image",
+            "review_clinical_image"
+          ]
+        },
+        {
+          "evidence_id": "E13",
+          "source_segment": "The remainder of the examination shows no abnormalities.",
+          "patient_response": "The remainder of the physical examination shows no abnormalities.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "perform_complete_physical_exam",
+            "review_physical_exam",
+            "ask_exam_abnormalities"
+          ]
+        }
+      ],
+      "question_stem": {
+        "source_segment": "Which of the following is the most likely diagnosis?",
+        "patient_response": "What is the most likely diagnosis given these findings?",
+        "category": "QUESTION_STEM",
+        "access_type": "context_only"
+      }
+    },
+    {
+      "case_id": "case_004",
+      "gold_diagnosis": "Alzheimer disease",
+      "initial_disclosure": [
+        {
+          "evidence_id": "I1",
+          "source_segment": "A 73-year-old woman",
+          "patient_response": "The patient is a 73-year-old woman.",
+          "category": "DEMOGRAPHICS",
+          "access_type": "volunteered"
+        },
+        {
+          "evidence_id": "I2",
+          "source_segment": "is brought to the physician by her son because of increasing forgetfulness over the past 2 years.",
+          "patient_response": "She is brought to the physician by her son because of increasing forgetfulness over the past 2 years.",
+          "category": "CHIEF_COMPLAINT",
+          "access_type": "volunteered"
+        }
+      ],
+      "evidence_pool": [
+        {
+          "evidence_id": "E1",
+          "source_segment": "Initially, she used to misplace keys and forget her dog's name or her phone number.",
+          "patient_response": "Initially, she used to misplace keys and forget her dog's name or her phone number.",
+          "category": "HISTORY_OF_PRESENT_ILLNESS",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_memory_symptom_onset",
+            "ask_initial_symptoms",
+            "ask_forgetfulness_examples",
+            "ask_collateral_history"
+          ]
+        },
+        {
+          "evidence_id": "E2",
+          "source_segment": "Now, she often forgets about what she has seen on television or read about the day before.",
+          "patient_response": "Now, she often forgets what she has seen on television or read about the day before.",
+          "category": "HISTORY_OF_PRESENT_ILLNESS",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_memory_progression",
+            "ask_recent_memory",
+            "ask_cognitive_symptoms",
+            "ask_collateral_history"
+          ]
+        },
+        {
+          "evidence_id": "E3",
+          "source_segment": "She used to go for a walk every morning but stopped one month ago after she became lost on her way back home.",
+          "patient_response": "She used to go for a walk every morning but stopped one month ago after she became lost on her way back home.",
+          "category": "HISTORY_OF_PRESENT_ILLNESS",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_navigation_problems",
+            "ask_daily_function",
+            "ask_safety_events",
+            "ask_collateral_history"
+          ]
+        },
+        {
+          "evidence_id": "E4",
+          "source_segment": "Her son has prevented her from cooking because she has had episodes of leaving the gas stove oven on after making a meal.",
+          "patient_response": "Her son has prevented her from cooking because she has left the gas stove oven on after making a meal.",
+          "category": "HISTORY_OF_PRESENT_ILLNESS",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_instrumental_activities",
+            "ask_cooking_safety",
+            "ask_daily_function",
+            "ask_collateral_history"
+          ]
+        },
+        {
+          "evidence_id": "E5",
+          "source_segment": "She becomes agitated when asked questions directly but is unconcerned when her son reports her history and says he is overprotective of her.",
+          "patient_response": "She becomes agitated when asked questions directly but is unconcerned when her son reports her history and says he is overprotective.",
+          "category": "HISTORY_OF_PRESENT_ILLNESS",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_behavioral_symptoms",
+            "ask_insight",
+            "ask_mood_changes",
+            "ask_collateral_history"
+          ]
+        },
+        {
+          "evidence_id": "E6",
+          "source_segment": "She has hypertension, coronary artery disease, and hypercholesterolemia.",
+          "patient_response": "She has hypertension, coronary artery disease, and hypercholesterolemia.",
+          "category": "PAST_MEDICAL_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_past_medical_history",
+            "ask_vascular_risk_factors",
+            "ask_chronic_conditions"
+          ]
+        },
+        {
+          "evidence_id": "E7",
+          "source_segment": "Current medications include aspirin, enalapril, carvedilol, and atorvastatin.",
+          "patient_response": "Her current medications include aspirin, enalapril, carvedilol, and atorvastatin.",
+          "category": "MEDICATION_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_medication_history",
+            "ask_current_medications",
+            "review_medications"
+          ]
+        },
+        {
+          "evidence_id": "E8",
+          "source_segment": "She is alert and oriented to place and person but not to time.",
+          "patient_response": "She is alert and oriented to place and person but not to time.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "perform_mental_status_exam",
+            "assess_orientation",
+            "perform_neurologic_exam"
+          ]
+        },
+        {
+          "evidence_id": "E9",
+          "source_segment": "Vital signs are within normal limits.",
+          "patient_response": "Vital signs are within normal limits.",
+          "category": "VITAL_SIGNS",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "check_vital_signs",
+            "review_vital_signs"
+          ]
+        },
+        {
+          "evidence_id": "E10",
+          "source_segment": "Short- and long-term memory deficits are present.",
+          "patient_response": "Short- and long-term memory deficits are present.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "perform_memory_testing",
+            "perform_mental_status_exam",
+            "assess_cognition"
+          ]
+        },
+        {
+          "evidence_id": "E11",
+          "source_segment": "Her speech rhythm is normal but is frequently interrupted as she thinks of words to frame her sentences.",
+          "patient_response": "Her speech rhythm is normal but is frequently interrupted as she thinks of words to frame her sentences.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "assess_speech",
+            "perform_neurologic_exam",
+            "perform_mental_status_exam",
+            "assess_language"
+          ]
+        },
+        {
+          "evidence_id": "E12",
+          "source_segment": "She makes multiple errors while performing serial sevens.",
+          "patient_response": "She makes multiple errors while performing serial sevens.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "test_attention",
+            "perform_serial_sevens",
+            "perform_mental_status_exam",
+            "assess_cognition"
+          ]
+        },
+        {
+          "evidence_id": "E13",
+          "source_segment": "Her clock drawing is impaired and she draws 14 numbers.",
+          "patient_response": "Her clock drawing is impaired, and she draws 14 numbers.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "perform_clock_drawing_test",
+            "assess_visuospatial_function",
+            "perform_cognitive_testing"
+          ]
+        }
+      ],
+      "question_stem": {
+        "source_segment": "Which of the following is the most likely diagnosis?",
+        "patient_response": "What is the most likely diagnosis given these findings?",
+        "category": "QUESTION_STEM",
+        "access_type": "context_only"
+      }
+    },
+    {
+      "case_id": "case_005",
+      "gold_diagnosis": "Aortic valve stenosis",
+      "initial_disclosure": [
+        {
+          "evidence_id": "I1",
+          "source_segment": "A 75-year-old man",
+          "patient_response": "The patient is a 75-year-old man.",
+          "category": "DEMOGRAPHICS",
+          "access_type": "volunteered"
+        },
+        {
+          "evidence_id": "I2",
+          "source_segment": "comes to the physician for the evaluation of progressive shortness of breath and fatigue over the past month.",
+          "patient_response": "He comes to the physician for progressive shortness of breath and fatigue over the past month.",
+          "category": "CHIEF_COMPLAINT",
+          "access_type": "volunteered"
+        }
+      ],
+      "evidence_pool": [
+        {
+          "evidence_id": "E1",
+          "source_segment": "He reports that he cannot climb more than one flight of stairs without experiencing shortness of breath and dizziness.",
+          "patient_response": "He cannot climb more than one flight of stairs without experiencing shortness of breath and dizziness.",
+          "category": "HISTORY_OF_PRESENT_ILLNESS",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_exertional_symptoms",
+            "ask_functional_capacity",
+            "ask_dizziness",
+            "ask_dyspnea_severity"
+          ]
+        },
+        {
+          "evidence_id": "E2",
+          "source_segment": "He has hypertension and hyperlipidemia.",
+          "patient_response": "He has hypertension and hyperlipidemia.",
+          "category": "PAST_MEDICAL_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_past_medical_history",
+            "ask_chronic_conditions",
+            "ask_cardiovascular_risk_factors"
+          ]
+        },
+        {
+          "evidence_id": "E3",
+          "source_segment": "He has smoked one pack of cigarettes daily for the past 50 years.",
+          "patient_response": "He has smoked one pack of cigarettes daily for the past 50 years.",
+          "category": "SOCIAL_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_smoking_history",
+            "ask_social_history",
+            "ask_tobacco_use"
+          ]
+        },
+        {
+          "evidence_id": "E4",
+          "source_segment": "He does not drink alcohol.",
+          "patient_response": "He does not drink alcohol.",
+          "category": "SOCIAL_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_alcohol_use",
+            "ask_social_history"
+          ]
+        },
+        {
+          "evidence_id": "E5",
+          "source_segment": "His medications include enalapril, atorvastatin, and low-dose aspirin.",
+          "patient_response": "His medications include enalapril, atorvastatin, and low-dose aspirin.",
+          "category": "MEDICATION_HISTORY",
+          "access_type": "ask_only",
+          "trigger_intents": [
+            "ask_medication_history",
+            "ask_current_medications",
+            "review_medications"
+          ]
+        },
+        {
+          "evidence_id": "E6",
+          "source_segment": "His temperature is 37°C (98.6°F), pulse is 70/min, respirations are 18/min, and blood pressure is 100/80 mm Hg.",
+          "patient_response": "Vital signs show a temperature of 37°C, pulse of 70/min, respirations of 18/min, and blood pressure of 100/80 mm Hg.",
+          "category": "VITAL_SIGNS",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "check_vital_signs",
+            "measure_temperature",
+            "measure_pulse",
+            "measure_respirations",
+            "measure_blood_pressure"
+          ]
+        },
+        {
+          "evidence_id": "E7",
+          "source_segment": "Physical examination shows weak peripheral pulses.",
+          "patient_response": "Physical examination shows weak peripheral pulses.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "perform_physical_exam",
+            "check_peripheral_pulses",
+            "perform_vascular_exam"
+          ]
+        },
+        {
+          "evidence_id": "E8",
+          "source_segment": "Cardiac examination is shown.",
+          "patient_response": "Cardiac examination findings are available for review.",
+          "category": "PHYSICAL_EXAM",
+          "access_type": "exam_result",
+          "trigger_intents": [
+            "perform_cardiac_exam",
+            "review_cardiac_exam",
+            "auscultate_heart"
+          ]
+        }
+      ],
+      "question_stem": {
+        "source_segment": "Which of the following is the most likely diagnosis",
+        "patient_response": "What is the most likely diagnosis given these findings?",
+        "category": "QUESTION_STEM",
+        "access_type": "context_only"
+      }
+    }
+  ]
+}
